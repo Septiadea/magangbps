@@ -87,7 +87,7 @@ jml_wilayah = filtered["wilayah_surabaya"].nunique()
 jml_kec     = filtered["kecamatan"].nunique()
 jml_kel     = filtered["kelurahan"].nunique()
 usaha_kec   = filtered.groupby("kecamatan").size()
-kec_padat   = int((usaha_kec > usaha_kec.mean()).sum()) if len(usaha_kec) > 0 else 0
+kec_padat   = filtered[filtered["zona_kepadatan"] == "Padat"]["kecamatan"].nunique()
 
 st.markdown(f"""
 <div class="kpi-grid">
